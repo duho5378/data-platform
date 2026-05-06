@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: clickhouse_raw
+    database: default
+    schema: default
+    tables:
+      - name: raw_events
+        description: "Raw events ingested via API and saved to ClickHouse"
+      - name: raw_file_metadata
+        description: "Metadata for files uploaded via Ingestion API"

@@ -1,0 +1,21 @@
+environment: production
+
+database:
+  host: ${DB_HOST}
+  port: ${DB_PORT}
+  name: ${DB_NAME}
+  user: ${DB_USER}
+  password: ${DB_PASSWORD}
+
+clickhouse:
+  host: ${CLICKHOUSE_HOST}
+  port: ${CLICKHOUSE_PORT}
+  database: default
+
+logging:
+  level: INFO
+  format: json
+
+api:
+  ingestion_url: ${INGESTION_API_URL}
+  query_url: ${QUERY_API_URL}

@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: data_user
+      POSTGRES_PASSWORD: data_password
+      POSTGRES_DB: data_platform
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    environment:
+      CLICKHOUSE_DB: default
+    ports:
+      - "9000:9000"
+      - "8123:8123"
+    volumes:
+      - clickhouse_data:/var/lib/clickhouse
+
+  ingestion-api:
+    build:
+      context: ../services/ingestion-api
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://data_user:data_password@postgres:5432/data_platform
+      CLICKHOUSE_HOST: clickhouse
+      LOG_LEVEL: INFO
+    depends_on:
+      - postgres
+      - clickhouse
+
+  query-api:
+    build:
+      context: ../services/query-api
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8001"
+    depends_on:
+      - postgres
+      - clickhouse
+
+volumes:
+  postgres_data:
+  clickhouse_data:

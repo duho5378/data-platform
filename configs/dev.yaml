@@ -1,0 +1,21 @@
+environment: development
+
+database:
+  host: localhost
+  port: 5432
+  name: data_platform
+  user: data_user
+  password: data_password
+
+clickhouse:
+  host: localhost
+  port: 9000
+  database: default
+
+logging:
+  level: DEBUG
+  format: json
+
+api:
+  ingestion_url: http://localhost:8000
+  query_url: http://localhost:8001
